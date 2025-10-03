@@ -77,10 +77,10 @@ def validate_data_paths():
     project_root = Path("/Users/alberthodo/Documents/GitHub/neural-landscape")
     
     required_paths = [
-        "ds003688-master",
+        "ds003688-fresh",
         "Macaque_Human_Homologs_M9_4mg8Z",
-        "ds003688-master/sub-01",
-        "ds003688-master/sub-01/ses-iemu/ieeg"
+        "ds003688-fresh/sub-01",
+        "ds003688-fresh/sub-01/ses-iemu/ieeg"
     ]
     
     missing_paths = []
@@ -107,11 +107,11 @@ def validate_data_files():
     project_root = Path("/Users/alberthodo/Documents/GitHub/neural-landscape")
     
     required_files = [
-        "ds003688-master/sub-01/ses-iemu/ieeg/sub-01_ses-iemu_acq-clinical_electrodes.tsv",
-        "ds003688-master/sub-01/ses-iemu/ieeg/sub-01_ses-iemu_task-film_acq-clinical_run-1_channels.tsv",
-        "ds003688-master/sub-01/ses-iemu/ieeg/sub-01_ses-iemu_task-film_acq-clinical_run-1_ieeg.json",
-        "ds003688-master/sub-01/ses-iemu/ieeg/sub-01_ses-iemu_task-film_acq-clinical_run-1_ieeg.vhdr",
-        "ds003688-master/sub-01/ses-iemu/ieeg/sub-01_ses-iemu_task-film_acq-clinical_run-1_ieeg.eeg"
+        "ds003688-fresh/sub-01/ses-iemu/ieeg/sub-01_ses-iemu_acq-clinical_electrodes.tsv",
+        "ds003688-fresh/sub-01/ses-iemu/ieeg/sub-01_ses-iemu_task-film_acq-clinical_run-1_channels.tsv",
+        "ds003688-fresh/sub-01/ses-iemu/ieeg/sub-01_ses-iemu_task-film_acq-clinical_run-1_ieeg.json",
+        "ds003688-fresh/sub-01/ses-iemu/ieeg/sub-01_ses-iemu_task-film_acq-clinical_run-1_ieeg.vhdr",
+        "ds003688-fresh/sub-01/ses-iemu/ieeg/sub-01_ses-iemu_task-film_acq-clinical_run-1_ieeg.eeg"
     ]
     
     missing_files = []
@@ -128,14 +128,20 @@ def validate_data_files():
                     size_mb = os.path.getsize(target_path) / 1024 / 1024
                     print(f"✓ {file_path} - OK (symlink, {size_mb:.1f} MB)")
                 else:
-                    print(f"⚠ {file_path} - SYMLINK (target not retrieved)")
-                    print(f"  Target: {target_path}")
-                    print(f"  Note: Git Annex content not retrieved")
-                    print(f"  Options:")
-                    print(f"    1. Install Git Annex: brew install git-annex")
-                    print(f"    2. Then run: git annex get {file_path}")
-                    print(f"    3. Or download the dataset without Git Annex")
-                    # Don't add to missing files - symlink exists but content not retrieved
+                    # Try to read the file directly to see if it's accessible
+                    try:
+                        with open(full_path, 'rb') as f:
+                            f.read(100)  # Try to read first 100 bytes
+                        print(f"✓ {file_path} - OK (symlink, content accessible)")
+                    except (FileNotFoundError, OSError):
+                        print(f"⚠ {file_path} - SYMLINK (target not retrieved)")
+                        print(f"  Target: {target_path}")
+                        print(f"  Note: Git Annex content not retrieved")
+                        print(f"  Options:")
+                        print(f"    1. Install Git Annex: brew install git-annex")
+                        print(f"    2. Then run: git annex get {file_path}")
+                        print(f"    3. Or download the dataset without Git Annex")
+                        # Don't add to missing files - symlink exists but content not retrieved
             else:
                 size_mb = os.path.getsize(full_path) / 1024 / 1024
                 print(f"✓ {file_path} - OK ({size_mb:.1f} MB)")

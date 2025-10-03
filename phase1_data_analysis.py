@@ -27,7 +27,7 @@ class DataAnalyzer:
     
     def __init__(self, project_root="/Users/alberthodo/Documents/GitHub/neural-landscape"):
         self.project_root = Path(project_root)
-        self.dataset_path = self.project_root / "ds003688-master"
+        self.dataset_path = self.project_root / "ds003688-fresh"
         self.mesh_path = self.project_root / "Macaque_Human_Homologs_M9_4mg8Z"
         self.results = {}
         
