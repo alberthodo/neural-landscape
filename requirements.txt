@@ -1,0 +1,43 @@
+# Neural Landscape Project Requirements
+# Phase 1: Data Analysis & Preprocessing Setup
+
+# Core scientific computing
+numpy
+scipy
+pandas
+
+# Neuroimaging and neurophysiology
+nibabel
+mne
+nilearn
+
+# Data visualization
+matplotlib
+seaborn
+plotly
+
+# Machine learning and signal processing
+scikit-learn
+
+# File I/O and data formats
+h5py
+tables
+openpyxl
+
+# Progress bars and utilities
+tqdm
+pathlib2
+
+# Development and testing
+pytest
+pytest-cov
+black
+flake8
+
+# Jupyter notebook support
+jupyter
+ipykernel
+
+# Optional: For advanced neuroimaging analysis
+# freesurfer  # Requires manual installation
+# ants  # Requires manual installation

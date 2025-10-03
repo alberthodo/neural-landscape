@@ -1,0 +1,181 @@
+1️⃣ Proof-of-Concept (MVP-1)
+Goal: Demonstrate that a real cortical mesh + real neural recordings can be streamed and animated in the browser.
+* Data Source
+    * Download a single subject cortical surface from the Human Connectome Project (HCP) or the Allen Brain Atlas.
+    * Use a short segment of public multi-unit activity (e.g., from the CRCNS.org Visual Cortex dataset) down-sampled to a few hundred channels.
+* Features
+    * 3-D mesh of one hemisphere (low-poly) rendered with Three.js/WebGL.
+    * Each recorded channel mapped to a coordinate on the cortical surface (approximate registration is fine).
+    * Simple particle glow or color change when spikes occur in real time (1–2 s loop).
+    * Play/Pause and camera orbit controls.
+* Tech Stack
+    * Front-end: Three.js + WebGL.
+    * Data Handling: Pre-convert neural data to JSON/CSV frames.
+    * Deployment: Static site (GitHub Pages, Vercel).
+* Outcome
+    * A shareable link proving “real brain data in real time” is possible in a normal browser.
+
+
+
+
+
+
+
+
+
+
+Nice — I’ll walk you through MVP-1 (proof-of-concept) from zero: what BCI data is, what files to pick, how to turn real neural data into per-frame activity, how to map channels onto a cortical mesh, and exactly how to build the browser visualization with Three.js. I’ll include runnable-looking code snippets (Python for preprocessing, JS for rendering) and clear engineering choices so you can implement end-to-end without owning BCI hardware.
+1 — Quick BCI primer (for a dev who’s new to the field)
+* BCI (brain-computer interface): systems that record brain signals (electrical activity) and use them for control, research or therapy.
+* Channel / electrode: one sensing contact; a 10k-channel device means 10k sensing sites.
+* Spikes: millisecond-scale action potentials from single neurons (used in implantable microelectrode recordings).
+* LFP (local field potential): slower aggregate voltage (1–200 Hz) from a small brain area.
+* ECoG / iEEG: electrodes placed on the cortical surface (ECoG) or inside the brain (iEEG) — they often come with electrode coordinates that make mapping to cortex straightforward.
+* NWB / BIDS: common file/metadata formats for neurophysiology data (useful because many public datasets adopt them).
+2 — What to pick for MVP-1 (data & mesh)
+Goal: authentic public neural data (small scale) + a cortical mesh for mapping.
+Data criteria:
+* Real recordings (not simulated). For MVP1, pick a dataset with:
+    * explicit electrode coordinates (so channels can be placed on the cortical surface), and
+    * a short, simple recording (tens of seconds → a few minutes).
+* Typical sources: OpenNeuro, IEEG.org, CRCNS (many use NWB or BIDS formats). Look for ECoG/iEEG or multi-unit spike recordings.
+Mesh:
+* Grab a single-hemisphere cortical surface (FreeSurfer output, HCP, or BigBrain). Export into a GLTF/OBJ so Three.js can load it.
+* For MVP1 keep the mesh low-poly (decimate if needed) to keep browser rendering simple.
+3 — High-level pipeline (end-to-end)
+1. Download dataset + mesh.
+2. Inspect data to find electrode coordinates and spike times / voltage traces.
+3. Preprocess (Python): convert raw spike times / LFP to a per-channel, per-frame activity matrix (shape: n_channels × n_frames).
+4. Map each channel to a point on the cortical mesh (nearest vertex) or to an instanced particle position.
+5. Export small, compressed binary for the web (Float32 arrays, or compressed JSON for tiny data).
+6. Frontend (Three.js): load mesh + activity matrix + channel positions → render instanced particles or color the mesh per-vertex and animate frames with a timeline control.
+7. UX: play/pause, time scrub, hover to inspect a channel’s trace.
+4 — Data preprocessing (concrete Python example)
+Goal: take spike_times (list of arrays, seconds) and produce rates (Hz) at frame_rate (e.g., 30 fps). This is robust and works for spike trains or binned LFP power.
+# preprocess.py  (requires numpy, scipy)
+import numpy as np
+from scipy.ndimage import gaussian_filter1d
+import json
+
+# Example input (replace with code that reads NWB/BIDS data)
+# spike_times_list = [np.array([...]), np.array([...]), ...]  # per-channel spike times in seconds
+# electrode_coords = np.array([[x,y,z],...])  # per-channel coords in same space as the mesh vertices
+
+def spikes_to_frame_rates(spike_times_list, frame_rate=30.0, smoothing_sigma=2.0):
+    # determine recording duration
+    max_time = max((arr.max() if arr.size>0 else 0.0) for arr in spike_times_list)
+    n_frames = int(np.ceil(max_time * frame_rate)) or 1
+    edges = np.linspace(0.0, n_frames/frame_rate, n_frames+1)
+    n_channels = len(spike_times_list)
+    rates = np.zeros((n_channels, n_frames), dtype=np.float32)
+    for i, st in enumerate(spike_times_list):
+        if st.size == 0:
+            continue
+        counts, _ = np.histogram(st, bins=edges)
+        rates[i, :] = counts * frame_rate  # spikes/sec (Hz)
+    # optional smoothing across time
+    for i in range(n_channels):
+        rates[i, :] = gaussian_filter1d(rates[i, :], sigma=smoothing_sigma)
+    return rates, n_frames, frame_rate
+
+# Save as compressed npy or JSON (npy is faster)
+# np.savez_compressed('activity_rates.npz', rates=rates, electrode_coords=electrode_coords)
+
+# for tiny MVP data you could write a small JSON:
+# json.dump({'rates': rates.tolist(), 'coords': electrode_coords.tolist()}, open('data.json','w'))
+Notes:
+* To read NWB/BIDS files use pynwb, mne-python, or dataset-specific utilities. Those libraries give you electrode tables and spike times / LFP traces.
+* If you only have continuous voltage (LFP), compute band power per frame (e.g., compute analytic amplitude via Hilbert transform and average within the frame).
+5 — Mapping channels to the mesh
+* If your dataset includes 3D electrode coords in the same coordinate space as the mesh: for each electrode find the nearest mesh vertex (KD-Tree) and attach that channel to that vertex.
+* If coords are absent: for MVP1 you can (a) use the channel’s region label (map to centroid of that region), or (b) place channels evenly on the mesh surface for visualization (but mark that mapping as approximate).
+Python KD-tree snippet:
+from scipy.spatial import cKDTree
+# vertices: (n_vertices,3) from the mesh file
+# electrode_coords: (n_channels,3)
+tree = cKDTree(vertices)
+_, nearest_vert_idx = tree.query(electrode_coords)  # returns index of closest mesh vertex per electrode
+# Now you have for each channel -> vertex index
+6 — Packaging the data for the web
+For MVP1 keep it tiny: n_channels ~ 50–200, duration ~ 10–30s. Store as one small binary:
+* rates.npy (Float32; shape n_channels × n_frames), and channels.json with coords & metadata; or
+* rates.bin + small header JSON describing shape and scaling.
+On the frontend you can fetch the binary ArrayBuffer and convert to Float32Array very quickly.
+7 — Frontend rendering approach (Three.js — simple, robust method)
+Two practical rendering options for MVP1:
+A. Instanced particles — one instance per channel (good when channels << vertices).B. Vertex-color mesh — paint nearest mesh vertices and update colors (good when electrode positions align exactly to mesh).
+I’ll give a compact InstancedMesh example (good for MVP1):
+// assumes: rates: Float32Array length (n_channels * n_frames)
+// positions: Float32Array length (n_channels * 3)
+// three.js already imported
+
+const nChannels = positions.length / 3;
+const particleGeom = new THREE.SphereGeometry(0.8, 8, 8); // small sphere
+const particleMat = new THREE.MeshStandardMaterial({transparent:true, opacity:0.9});
+const instanced = new THREE.InstancedMesh(particleGeom, particleMat, nChannels);
+
+// set instance positions once
+const dummy = new THREE.Object3D();
+for (let i=0; i<nChannels; i++){
+  dummy.position.set(positions[3*i], positions[3*i+1], positions[3*i+2]);
+  dummy.updateMatrix();
+  instanced.setMatrixAt(i, dummy.matrix);
+}
+// enable per-instance color
+instanced.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(nChannels*3), 3);
+scene.add(instanced);
+
+let frame = 0;
+const nFrames = /* value extracted from metadata */;
+const maxActivity = 50.0; // choose based on your preprocessed normalization
+
+function mapActivityToRGB(v) {
+  // v in [0,1] -> blue (low) to red (high)
+  const h = (1 - v) * 0.66; // hue
+  const color = new THREE.Color();
+  color.setHSL(h, 1.0, 0.5);
+  return color;
+}
+
+function updateFrame(frameIdx){
+  const base = frameIdx * nChannels;
+  const colors = instanced.instanceColor.array;
+  for (let i=0; i<nChannels; i++){
+    const activity = rates[base + i]; // Hz or normalized
+    const t = Math.min(1, activity / maxActivity);
+    const c = mapActivityToRGB(t);
+    colors[3*i]   = c.r;
+    colors[3*i+1] = c.g;
+    colors[3*i+2] = c.b;
+  }
+  instanced.instanceColor.needsUpdate = true;
+}
+
+function animate(){
+  requestAnimationFrame(animate);
+  updateFrame(frame);
+  renderer.render(scene, camera);
+  frame = (frame+1) % nFrames;
+}
+animate();
+Notes:
+* For MVP1 this CPU update loop is fine for a few hundred instances at 30fps.
+* For higher channel counts or smoother color interpolation, shift to GPU (pass a texture containing n_channels × n_frames and let a shader sample the activity for the current frame — but that's MVP2+).
+8 — UI & developer ergonomics (minimal set for MVP1)
+* HTML controls: Play/Pause button, timeline slider (range input), speed selector (0.5x/1x/2x).
+* Hover: use Raycaster to detect hovered instance; show tooltip with channel id + small sparkline (render sparklines in a tiny <canvas> using the precomputed per-channel timeseries).
+* Debug panel: show current frame, memory usage, and ability to jump to a frame/time.
+9 — Performance & debugging tips
+* Test with Chrome DevTools Performance tab. Keep GPU draw calls low (InstancedMesh reduces draw calls).
+* Minimize per-frame garbage creation (avoid new Color() inside the loop — reuse objects). In the example above we filled a typed array directly.
+* Compress data with gzip/brotli on your web server. For tiny datasets JSON is okay but binary Float32 is faster.
+* For development serve via python -m http.server or npx http-server to avoid CORS issues with file://.
+10 — Ethics & dataset usage
+* Use only public datasets and obey their license/terms (some human datasets require data use agreements).
+* If a dataset requires credentialed access, request it properly — don’t publish identifiable snippets. For visuals, using anonymized, short excerpts is standard.
+11 — Minimum deliverables (MVP acceptance checklist)
+*  Single hemisphere mesh loads and renders in browser.
+*  Real dataset loaded (rates matrix) and mapped to channel positions.
+*  Simple particle visualization shows activity over time (play/pause + scrub).
+*  Hover tooltip shows channel id and small per-channel trace.
+*  README describing data source, preprocessing steps, and mapping assumptions.

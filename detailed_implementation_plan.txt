@@ -1,0 +1,369 @@
+# Detailed Implementation Plan: Neural Landscape Visualization
+## Based on ds003688 Dataset and Macaque Mesh
+
+### Project Overview
+This plan implements a proof-of-concept neural data visualization system using:
+- **Dataset**: ds003688 (iEEG recordings from human subjects)
+- **Subject**: sub-01 (103 SEEG channels, 7-minute film task recording)
+- **Mesh**: Macaque cortical surface mesh (S1200.R.pial_MSMAll.32k_fs_LR.surf.gii)
+- **Goal**: Real-time visualization of neural activity mapped to cortical surface
+
+---
+
+## Phase 1: Data Analysis & Preprocessing (Week 1)
+
+### 1.1 Dataset Structure Analysis
+**Current Data Available:**
+- **Electrodes**: 103 SEEG channels with 3D coordinates (x,y,z in mm)
+- **Recording**: 7-minute film task (420 seconds at 2048 Hz sampling rate)
+- **Channels**: Mix of SEEG, EOG, ECG, EMG, and trigger channels
+- **File Format**: BIDS-compliant with .eeg/.vhdr/.vmrk files
+
+**Key Findings:**
+- 103 SEEG electrodes with precise 3D coordinates
+- Recording duration: 420.046 seconds
+- Sampling rate: 2048 Hz
+- Channel groups: AR, AHR, PHR, ITR, MFR, FOR, MFL, ACR, AHL
+- Some channels marked as "bad" or "noisy" (AR8, MFL15)
+
+### 1.2 Mesh Analysis
+**Available Mesh:**
+- Format: Gifti (.gii) - right hemisphere pial surface
+- Resolution: 32k vertices (fs_LR space)
+- Source: Human Connectome Project S1200
+- Coordinate system: fs_LR (FreeSurfer left-right)
+
+### 1.3 Coordinate System Alignment
+**Challenge**: Electrode coordinates vs. mesh coordinate systems
+- Electrodes: Likely in native MRI space or T1 space
+- Mesh: fs_LR space (standardized)
+- **Solution**: Implement coordinate transformation pipeline
+
+---
+
+## Phase 2: Data Preprocessing Pipeline (Week 2)
+
+### 2.1 Neural Data Processing
+**Tools**: Python with MNE-Python, NumPy, SciPy
+
+**Steps:**
+1. **Load iEEG Data**
+   ```python
+   import mne
+   raw = mne.io.read_raw_brainvision('sub-01_ses-iemu_task-film_acq-clinical_run-1_ieeg.vhdr')
+   ```
+
+2. **Filter and Preprocess**
+   - Apply bandpass filter (0.5-150 Hz)
+   - Remove line noise (50 Hz notch filter)
+   - Exclude bad channels (AR8, MFL15)
+   - Re-reference to common average
+
+3. **Feature Extraction**
+   - **High Gamma Power** (70-150 Hz): Primary feature for visualization
+   - **Beta Power** (13-30 Hz): Secondary feature
+   - **Alpha Power** (8-13 Hz): Tertiary feature
+   - Compute power in 100ms windows (20.48 samples at 2048 Hz)
+
+4. **Temporal Downsampling**
+   - Target frame rate: 30 fps
+   - Window size: 100ms (2048 samples → 30 samples)
+   - Smoothing: Gaussian filter (σ = 2 frames)
+
+### 2.2 Coordinate Transformation
+**Challenge**: Align electrode coordinates with mesh vertices
+
+**Approach:**
+1. **Load electrode coordinates** from electrodes.tsv
+2. **Load mesh vertices** from .gii file
+3. **Implement coordinate transformation**:
+   - Option A: Use FreeSurfer's mri_convert for coordinate transformation
+   - Option B: Manual affine transformation matrix
+   - Option C: Use MNE's coordinate transformation tools
+
+4. **Map electrodes to mesh vertices**:
+   ```python
+   from scipy.spatial import cKDTree
+   tree = cKDTree(mesh_vertices)
+   _, nearest_vertex_indices = tree.query(electrode_coords)
+   ```
+
+### 2.3 Data Export for Web
+**Format**: Binary + JSON metadata
+- **Activity data**: Float32Array (n_channels × n_frames)
+- **Electrode positions**: Float32Array (n_channels × 3)
+- **Mesh data**: Float32Array (n_vertices × 3)
+- **Metadata**: JSON with frame rate, channel info, etc.
+
+---
+
+## Phase 3: Frontend Development (Week 3)
+
+### 3.1 Three.js Setup
+**Dependencies**: Three.js, WebGL, modern browser
+
+**Core Components:**
+1. **Scene Setup**
+   - Camera: PerspectiveCamera with orbit controls
+   - Lighting: Ambient + directional lighting
+   - Renderer: WebGLRenderer with antialiasing
+
+2. **Mesh Loading**
+   - Load cortical surface mesh
+   - Apply material with vertex colors
+   - Enable smooth shading
+
+3. **Electrode Visualization**
+   - InstancedMesh for electrode positions
+   - Sphere geometry for each electrode
+   - Dynamic color mapping based on activity
+
+### 3.2 Real-time Visualization
+**Rendering Strategy**: Hybrid approach
+- **Mesh coloring**: For high-resolution activity patterns
+- **Instanced particles**: For electrode-specific activity
+- **Combined visualization**: Both approaches simultaneously
+
+**Performance Optimization:**
+- Use InstancedMesh for electrodes (103 instances)
+- Implement LOD (Level of Detail) for mesh
+- Use efficient color mapping (HSL to RGB)
+- Minimize garbage collection
+
+### 3.3 User Interface
+**Controls:**
+- Play/Pause button
+- Timeline scrubber (0-420 seconds)
+- Speed control (0.5x, 1x, 2x, 4x)
+- Channel selection (individual or group)
+- Activity threshold slider
+
+**Visualization Options:**
+- Toggle between mesh coloring and particle visualization
+- Switch between different frequency bands
+- Adjust color mapping (linear, log, percentile)
+
+---
+
+## Phase 4: Advanced Features (Week 4)
+
+### 4.1 Interactive Features
+**Hover Information:**
+- Channel name and coordinates
+- Current activity value
+- Time series plot (sparkline)
+- Anatomical region (if available)
+
+**Selection and Filtering:**
+- Click to select individual channels
+- Group selection by anatomical region
+- Activity threshold filtering
+- Time range selection
+
+### 4.2 Data Analysis Tools
+**Real-time Analysis:**
+- Activity statistics (mean, std, max)
+- Correlation matrix between channels
+- Frequency analysis (FFT)
+- Event detection (spike detection)
+
+**Export Capabilities:**
+- Screenshot capture
+- Video export (MP4)
+- Data export (CSV, JSON)
+- Configuration save/load
+
+---
+
+## Phase 5: Deployment & Testing (Week 5)
+
+### 5.1 Performance Optimization
+**Target Performance:**
+- 60 FPS on modern hardware
+- < 100MB memory usage
+- < 5 second initial load time
+- Smooth playback at 30 FPS
+
+**Optimization Strategies:**
+- Data compression (gzip, brotli)
+- Progressive loading
+- Level-of-detail rendering
+- Efficient memory management
+
+### 5.2 Cross-browser Testing
+**Supported Browsers:**
+- Chrome 90+ (primary)
+- Firefox 88+ (secondary)
+- Safari 14+ (tertiary)
+- Edge 90+ (tertiary)
+
+**Testing Checklist:**
+- WebGL support verification
+- Performance benchmarking
+- Memory leak detection
+- Error handling
+
+### 5.3 Deployment
+**Hosting**: Static site deployment
+- **Primary**: GitHub Pages
+- **Backup**: Vercel/Netlify
+- **CDN**: CloudFlare for data files
+
+**File Structure:**
+```
+neural-landscape/
+├── index.html
+├── js/
+│   ├── main.js
+│   ├── data-loader.js
+│   └── visualization.js
+├── css/
+│   └── styles.css
+├── data/
+│   ├── activity.bin
+│   ├── electrodes.bin
+│   ├── mesh.bin
+│   └── metadata.json
+└── assets/
+    └── textures/
+```
+
+---
+
+## Technical Implementation Details
+
+### Data Processing Pipeline
+```python
+# 1. Load and preprocess iEEG data
+raw = mne.io.read_raw_brainvision('sub-01_ses-iemu_task-film_acq-clinical_run-1_ieeg.vhdr')
+raw.filter(0.5, 150)  # Bandpass filter
+raw.notch_filter(50)  # Remove line noise
+
+# 2. Extract high gamma power
+raw_hg = raw.copy().filter(70, 150)
+power_hg = mne.time_frequency.tfr_multitaper(raw_hg, freqs=[110], n_cycles=2)
+
+# 3. Downsample to 30 FPS
+power_hg.resample(30)
+
+# 4. Export for web
+np.savez_compressed('activity_data.npz', 
+                   activity=power_hg.data,
+                   electrodes=electrode_coords,
+                   mesh=mesh_vertices)
+```
+
+### Frontend Architecture
+```javascript
+// Main visualization class
+class NeuralVisualization {
+    constructor() {
+        this.scene = new THREE.Scene();
+        this.camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        this.renderer = new THREE.WebGLRenderer({ antialias: true });
+        
+        this.mesh = null;
+        this.electrodes = null;
+        this.activityData = null;
+        this.currentFrame = 0;
+    }
+    
+    async loadData() {
+        // Load mesh, electrodes, and activity data
+        this.mesh = await this.loadMesh();
+        this.electrodes = await this.loadElectrodes();
+        this.activityData = await this.loadActivity();
+    }
+    
+    updateFrame(frameIndex) {
+        // Update electrode colors based on activity
+        for (let i = 0; i < this.electrodes.count; i++) {
+            const activity = this.activityData[i * this.totalFrames + frameIndex];
+            const color = this.activityToColor(activity);
+            this.electrodes.setColorAt(i, color);
+        }
+        this.electrodes.instanceColor.needsUpdate = true;
+    }
+}
+```
+
+### Coordinate Transformation
+```python
+# Transform electrode coordinates to mesh space
+def transform_coordinates(electrode_coords, mesh_vertices):
+    # This is a simplified example - actual implementation would use
+    # FreeSurfer's coordinate transformation tools
+    from scipy.spatial import cKDTree
+    
+    tree = cKDTree(mesh_vertices)
+    distances, nearest_indices = tree.query(electrode_coords)
+    
+    return nearest_indices, distances
+```
+
+---
+
+## Success Metrics
+
+### Technical Metrics
+- **Load Time**: < 5 seconds for initial data load
+- **Frame Rate**: 30+ FPS during playback
+- **Memory Usage**: < 100MB total
+- **File Size**: < 50MB compressed data
+
+### User Experience Metrics
+- **Intuitive Controls**: Play/pause, scrub, speed control
+- **Visual Clarity**: Clear activity patterns
+- **Responsiveness**: < 100ms input lag
+- **Cross-platform**: Works on desktop and tablet
+
+### Scientific Accuracy
+- **Coordinate Alignment**: Electrodes properly mapped to cortical surface
+- **Activity Representation**: Accurate high gamma power visualization
+- **Temporal Resolution**: 30 FPS playback of 2048 Hz data
+- **Spatial Resolution**: 103 channels mapped to 32k vertex mesh
+
+---
+
+## Risk Mitigation
+
+### Technical Risks
+1. **Coordinate System Mismatch**: Implement multiple transformation methods
+2. **Performance Issues**: Use progressive loading and LOD
+3. **Browser Compatibility**: Extensive testing and fallbacks
+4. **Data Size**: Implement compression and streaming
+
+### Data Risks
+1. **Missing Channels**: Handle bad channels gracefully
+2. **Coordinate Accuracy**: Validate electrode positions
+3. **Temporal Alignment**: Ensure frame synchronization
+4. **Quality Control**: Implement data validation checks
+
+---
+
+## Timeline Summary
+
+**Week 1**: Data analysis and preprocessing setup
+**Week 2**: Neural data processing and coordinate transformation
+**Week 3**: Frontend development and basic visualization
+**Week 4**: Advanced features and interactivity
+**Week 5**: Testing, optimization, and deployment
+
+**Total Estimated Time**: 5 weeks
+**Key Deliverables**: 
+- Functional web visualization
+- Real-time neural activity display
+- Interactive controls and analysis tools
+- Deployed, shareable application
+
+---
+
+## Next Steps
+
+1. **Immediate**: Set up development environment
+2. **Data Processing**: Begin with sub-01 data preprocessing
+3. **Coordinate Transformation**: Implement electrode-to-mesh mapping
+4. **Frontend Setup**: Create basic Three.js scene
+5. **Integration**: Connect processed data to visualization
+
+This plan provides a comprehensive roadmap for creating a neural landscape visualization using the available ds003688 dataset and macaque mesh, following the original proof-of-concept goals while adapting to the specific data and technical constraints.

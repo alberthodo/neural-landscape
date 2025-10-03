@@ -1,0 +1,570 @@
+{
+  "timestamp": "20251003_153029",
+  "project": "Neural Landscape Visualization",
+  "phase": "Phase 1 - Data Analysis & Preprocessing Setup",
+  "dataset": "ds003688-master",
+  "subject": "sub-01",
+  "mesh": "Macaque_Human_Homologs_M9_4mg8Z",
+  "analysis_results": {
+    "dataset_structure": {
+      "dataset_path": "/Users/alberthodo/Documents/GitHub/neural-landscape/ds003688-master",
+      "exists": true,
+      "subjects": [
+        "sub-13",
+        "sub-14",
+        "sub-22",
+        "sub-25",
+        "sub-49",
+        "sub-40",
+        "sub-47",
+        "sub-24",
+        "sub-23",
+        "sub-15",
+        "sub-12",
+        "sub-46",
+        "sub-41",
+        "sub-48",
+        "sub-52",
+        "sub-55",
+        "sub-63",
+        "sub-30",
+        "sub-08",
+        "sub-37",
+        "sub-01",
+        "sub-39",
+        "sub-06",
+        "sub-62",
+        "sub-54",
+        "sub-53",
+        "sub-38",
+        "sub-07",
+        "sub-09",
+        "sub-36",
+        "sub-31",
+        "sub-44",
+        "sub-43",
+        "sub-17",
+        "sub-28",
+        "sub-10",
+        "sub-26",
+        "sub-19",
+        "sub-21",
+        "sub-42",
+        "sub-45",
+        "sub-20",
+        "sub-27",
+        "sub-18",
+        "sub-11",
+        "sub-16",
+        "sub-29",
+        "sub-34",
+        "sub-33",
+        "sub-05",
+        "sub-02",
+        "sub-56",
+        "sub-51",
+        "sub-58",
+        "sub-60",
+        "sub-03",
+        "sub-04",
+        "sub-32",
+        "sub-35",
+        "sub-61",
+        "sub-59",
+        "sub-50",
+        "sub-57"
+      ],
+      "sessions": {
+        "sub-13": [
+          "ses-iemu",
+          "ses-mri3t"
+        ],
+        "sub-14": [
+          "ses-iemu",
+          "ses-mri3t"
+        ],
+        "sub-22": [
+          "ses-iemu",
+          "ses-mri3t"
+        ],
+        "sub-25": [
+          "ses-iemu",
+          "ses-mri3t"
+        ],
+        "sub-49": [
+          "ses-iemu",
+          "ses-mri3t"
+        ],
+        "sub-40": [
+          "ses-iemu",
+          "ses-mri3t"
+        ],
+        "sub-47": [
+          "ses-mri3t"
+        ],
+        "sub-24": [
+          "ses-iemu",
+          "ses-mri3t"
+        ],
+        "sub-23": [
+          "ses-iemu",
+          "ses-mri3t"
+        ],
+        "sub-15": [
+          "ses-mri3t"
+        ],
+        "sub-12": [
+          "ses-iemu",
+          "ses-mri3t"
+        ],
+        "sub-46": [
+          "ses-iemu",
+          "ses-mri3t"
+        ],
+        "sub-41": [
+          "ses-iemu",
+          "ses-mri3t"
+        ],
+        "sub-48": [
+          "ses-iemu",
+          "ses-mri3t"
+        ],
+        "sub-52": [
+          "ses-mri3t"
+        ],
+        "sub-55": [
+          "ses-iemu",
+          "ses-mri3t"
+        ],
+        "sub-63": [
+          "ses-iemu",
+          "ses-mri3t"
+        ],
+        "sub-30": [
+          "ses-7t1",
+          "ses-iemu"
+        ],
+        "sub-08": [
+          "ses-mri3t"
+        ],
+        "sub-37": [
+          "ses-iemu",
+          "ses-mri3t"
+        ],
+        "sub-01": [
+          "ses-iemu",
+          "ses-mri3t"
+        ],
+        "sub-39": [
+          "ses-iemu",
+          "ses-mri3t"
+        ],
+        "sub-06": [
+          "ses-iemu",
+          "ses-mri3t"
+        ],
+        "sub-62": [
+          "ses-mri3t"
+        ],
+        "sub-54": [
+          "ses-iemu",
+          "ses-mri3t"
+        ],
+        "sub-53": [
+          "ses-mri3t"
+        ],
+        "sub-38": [
+          "ses-iemu",
+          "ses-mri3t"
+        ],
+        "sub-07": [
+          "ses-iemu",
+          "ses-mri3t"
+        ],
+        "sub-09": [
+          "ses-iemu",
+          "ses-mri3t"
+        ],
+        "sub-36": [
+          "ses-iemu",
+          "ses-mri3t"
+        ],
+        "sub-31": [
+          "ses-iemu",
+          "ses-mri3t"
+        ],
+        "sub-44": [
+          "ses-mri3t"
+        ],
+        "sub-43": [
+          "ses-iemu",
+          "ses-mri3t"
+        ],
+        "sub-17": [
+          "ses-iemu",
+          "ses-mri3t"
+        ],
+        "sub-28": [
+          "ses-iemu",
+          "ses-mri3t"
+        ],
+        "sub-10": [
+          "ses-iemu",
+          "ses-mri3t"
+        ],
+        "sub-26": [
+          "ses-iemu",
+          "ses-mri3t"
+        ],
+        "sub-19": [
+          "ses-iemu",
+          "ses-mri3t"
+        ],
+        "sub-21": [
+          "ses-iemu",
+          "ses-mri3t"
+        ],
+        "sub-42": [
+          "ses-iemu",
+          "ses-mri3t"
+        ],
+        "sub-45": [
+          "ses-iemu",
+          "ses-mri3t"
+        ],
+        "sub-20": [
+          "ses-iemu",
+          "ses-mri3t"
+        ],
+        "sub-27": [
+          "ses-iemu",
+          "ses-mri3t"
+        ],
+        "sub-18": [
+          "ses-iemu",
+          "ses-mri3t"
+        ],
+        "sub-11": [
+          "ses-mri3t"
+        ],
+        "sub-16": [
+          "ses-iemu",
+          "ses-mri3t"
+        ],
+        "sub-29": [
+          "ses-mri3t"
+        ],
+        "sub-34": [
+          "ses-iemu",
+          "ses-mri3t"
+        ],
+        "sub-33": [
+          "ses-iemu",
+          "ses-mri3t"
+        ],
+        "sub-05": [
+          "ses-iemu",
+          "ses-mri3t"
+        ],
+        "sub-02": [
+          "ses-iemu",
+          "ses-mri3t"
+        ],
+        "sub-56": [
+          "ses-mri3t"
+        ],
+        "sub-51": [
+          "ses-iemu",
+          "ses-mri3t"
+        ],
+        "sub-58": [
+          "ses-iemu",
+          "ses-mri3t"
+        ],
+        "sub-60": [
+          "ses-iemu",
+          "ses-mri3t"
+        ],
+        "sub-03": [
+          "ses-iemu",
+          "ses-mri3t"
+        ],
+        "sub-04": [
+          "ses-mri3t"
+        ],
+        "sub-32": [
+          "ses-iemu",
+          "ses-mri3t"
+        ],
+        "sub-35": [
+          "ses-mri3t"
+        ],
+        "sub-61": [
+          "ses-iemu",
+          "ses-mri3t"
+        ],
+        "sub-59": [
+          "ses-iemu",
+          "ses-mri3t"
+        ],
+        "sub-50": [
+          "ses-iemu",
+          "ses-mri3t"
+        ],
+        "sub-57": [
+          "ses-iemu",
+          "ses-mri3t"
+        ]
+      },
+      "total_size": 0
+    },
+    "electrode_analysis": {
+      "total_electrodes": 103,
+      "coordinate_stats": {
+        "count": 103,
+        "x_range": [
+          -65.097,
+          73.075
+        ],
+        "y_range": [
+          -6.587,
+          75.354
+        ],
+        "z_range": [
+          -40.454,
+          35.546
+        ],
+        "coordinate_space": "Unknown (needs investigation)"
+      },
+      "groups": {
+        "AR": [
+          "AR1",
+          "AR2",
+          "AR3",
+          "AR4",
+          "AR5",
+          "AR6",
+          "AR7",
+          "AR8",
+          "AR9"
+        ],
+        "AHR": [
+          "AHR1",
+          "AHR2",
+          "AHR3",
+          "AHR4",
+          "AHR5",
+          "AHR6",
+          "AHR7",
+          "AHR8",
+          "AHR9"
+        ],
+        "PHR": [
+          "PHR1",
+          "PHR2",
+          "PHR3",
+          "PHR4",
+          "PHR5",
+          "PHR6",
+          "PHR7",
+          "PHR8",
+          "PHR9"
+        ],
+        "ITR": [
+          "ITR1",
+          "ITR2",
+          "ITR3",
+          "ITR4",
+          "ITR5",
+          "ITR6",
+          "ITR7",
+          "ITR8",
+          "ITR9",
+          "ITR10"
+        ],
+        "MFR": [
+          "MFR1",
+          "MFR2",
+          "MFR3",
+          "MFR4",
+          "MFR5",
+          "MFR6",
+          "MFR7",
+          "MFR8",
+          "MFR9",
+          "MFR10",
+          "MFR11",
+          "MFR12",
+          "MFR13",
+          "MFR14",
+          "MFR15"
+        ],
+        "FOR": [
+          "FOR1",
+          "FOR2",
+          "FOR3",
+          "FOR4",
+          "FOR5",
+          "FOR6",
+          "FOR7",
+          "FOR8",
+          "FOR9",
+          "FOR10",
+          "FOR11",
+          "FOR12",
+          "FOR13",
+          "FOR14",
+          "FOR15"
+        ],
+        "MFL": [
+          "MFL1",
+          "MFL2",
+          "MFL3",
+          "MFL4",
+          "MFL5",
+          "MFL6",
+          "MFL7",
+          "MFL8",
+          "MFL9",
+          "MFL10",
+          "MFL11",
+          "MFL12",
+          "MFL13",
+          "MFL14",
+          "MFL15"
+        ],
+        "ACR": [
+          "ACR1",
+          "ACR2",
+          "ACR3",
+          "ACR4",
+          "ACR5",
+          "ACR6",
+          "ACR7",
+          "ACR8",
+          "ACR9",
+          "ACR10",
+          "ACR11",
+          "ACR12"
+        ],
+        "AHL": [
+          "AHL1",
+          "AHL2",
+          "AHL3",
+          "AHL4",
+          "AHL5",
+          "AHL6",
+          "AHL7",
+          "AHL8",
+          "AHL9"
+        ]
+      },
+      "size_stats": {
+        "mean": 4.1549999999999985,
+        "std": 1.7850432327138244e-15,
+        "min": 4.155,
+        "max": 4.155
+      },
+      "dataframe": "     name       x       y       z   size manufacturer\n0     AR1  22.420  23.640 -31.740  4.155       AdTech\n1     AR2  25.334  23.354 -31.654  4.155       AdTech\n2     AR3  31.334  22.954 -32.054  4.155       AdTech\n3     AR4  37.134  22.354 -32.454  4.155       AdTech\n4     AR5  42.934  21.954 -32.854  4.155       AdTech\n..    ...     ...     ...     ...    ...          ...\n98   AHL5 -42.199  20.188 -32.621  4.155       AdTech\n99   AHL6 -47.699  22.354 -32.454  4.155       AdTech\n100  AHL7 -53.366  23.854 -31.954  4.155       AdTech\n101  AHL8 -59.366  25.354 -31.954  4.155       AdTech\n102  AHL9 -65.097  26.970 -31.762  4.155       AdTech\n\n[103 rows x 6 columns]"
+    },
+    "channel_analysis": {
+      "total_channels": 111,
+      "channel_types": {
+        "SEEG": 103,
+        "EMG": 3,
+        "TRIG": 2,
+        "ECG": 1,
+        "MISC": 1,
+        "EOG": 1
+      },
+      "status_counts": {
+        "good": 108,
+        "bad": 3
+      },
+      "sampling_frequencies": [
+        2048.0
+      ],
+      "dataframe": "      name  type units  low_cutoff  high_cutoff reference group  notch status status_description  sampling_frequency\n0      AR1  SEEG    \u00b5V         NaN         0.15        G2    AR    0.0   good                NaN              2048.0\n1      AR2  SEEG    \u00b5V         0.0         0.15        G2    AR    0.0   good                NaN              2048.0\n2      AR3  SEEG    \u00b5V         0.0         0.15        G2    AR    0.0   good                NaN              2048.0\n3      AR4  SEEG    \u00b5V         0.0         0.15        G2    AR    0.0   good                NaN              2048.0\n4      AR5  SEEG    \u00b5V         0.0         0.15        G2    AR    0.0   good                NaN              2048.0\n..     ...   ...   ...         ...          ...       ...   ...    ...    ...                ...                 ...\n106   AHL8  SEEG    \u00b5V         0.0         0.15        G2   NaN    0.0   good                NaN              2048.0\n107   AHL9  SEEG    \u00b5V         0.0         0.15        G2   NaN    0.0   good                NaN              2048.0\n108  thor+   EMG   NaN         0.0         0.00     thor-   NaN    0.0   good                NaN              2048.0\n109  abdo+   EMG   NaN         0.0         0.00     abdo-   NaN    0.0   good                NaN              2048.0\n110  MKR2+  TRIG    \u00b5V         0.0         0.00     MKR2-   NaN    0.0   good                NaN              2048.0\n\n[111 rows x 11 columns]"
+    },
+    "recording_metadata": {
+      "raw_metadata": {
+        "InstitutionName": "University Medical Center Utrecht",
+        "InstitutionAddress": "Heidelberglaan 100, 3584 CX Utrecht, the Netherlands",
+        "Manufacturer": "Micromed",
+        "TaskName": "film",
+        "TaskDescription": "watching the chill movie alternating speech and music",
+        "SamplingFrequency": 2048,
+        "PowerLineFrequency": 50,
+        "SoftwareFilters": "n/a",
+        "SEEGChannelCount": 103,
+        "EOGChannelCount": 1,
+        "ECGChannelCount": 1,
+        "EMGChannelCount": 3,
+        "MiscChannelCount": 1,
+        "TriggerChannelCount": 2,
+        "iEEGReference": "n/a",
+        "RecordingDuration": 420.046,
+        "RecordingType": "continuous",
+        "ElectricalStimulation": false
+      },
+      "extracted_params": {
+        "sampling_frequency": 2048,
+        "duration": 420.046,
+        "task": "film",
+        "institution": "University Medical Center Utrecht",
+        "manufacturer": "Micromed",
+        "seeg_channels": 103,
+        "total_channels": 111
+      }
+    },
+    "mesh_analysis": {
+      "S1200.R.pial_MSMAll.32k_fs_LR.surf.gii": {
+        "file_path": "/Users/alberthodo/Documents/GitHub/neural-landscape/Macaque_Human_Homologs_M9_4mg8Z/draft/S1200/MNINonLinear/fsaverage_LR32k/S1200.R.pial_MSMAll.32k_fs_LR.surf.gii",
+        "file_size": 1.693221092224121,
+        "n_vertices": 32492,
+        "n_faces": 64980,
+        "coordinate_space": "Unknown (needs investigation)",
+        "mesh_type": "Surface mesh",
+        "coordinate_stats": {
+          "x_range": [
+            "-0.6963566",
+            "67.84116"
+          ],
+          "y_range": [
+            "-101.83867",
+            "69.043434"
+          ],
+          "z_range": [
+            "-47.30686",
+            "77.44232"
+          ]
+        }
+      }
+    },
+    "coordinate_analysis": {
+      "electrode_coords": "[[ 22.42   23.64  -31.74 ]\n [ 25.334  23.354 -31.654]\n [ 31.334  22.954 -32.054]\n [ 37.134  22.354 -32.454]\n [ 42.934  21.954 -32.854]\n [ 48.968  21.521 -33.121]\n [ 54.734  21.154 -33.454]\n [ 60.801  21.188 -34.288]\n [ 66.668  20.621 -34.788]\n [ 26.134  15.354 -36.454]\n [ 28.134  15.354 -36.454]\n [ 34.634  14.354 -34.954]\n [ 40.356  13.465 -33.676]\n [ 46.225  12.627 -32.273]\n [ 51.801  11.799 -30.899]\n [ 57.468  10.91  -30.01 ]\n [ 63.579  10.243 -28.788]\n [ 69.134   9.354 -27.454]\n [ 28.706  -5.646 -24.597]\n [ 31.634  -6.146 -24.954]\n [ 37.734  -5.846 -25.454]\n [ 43.468  -6.146 -26.121]\n [ 49.634  -5.646 -26.454]\n [ 55.468  -5.812 -26.621]\n [ 61.634  -5.646 -26.454]\n [ 67.596  -6.261 -26.07 ]\n [ 73.075  -6.587 -25.984]\n [ 40.968   5.521 -40.454]\n [ 44.134   5.354 -39.454]\n [ 48.134   4.354 -37.454]\n [ 51.134   3.354 -36.454]\n [ 54.134   3.354 -34.454]\n [ 57.134   3.354 -33.454]\n [ 60.134   2.354 -31.454]\n [ 63.134   2.354 -30.454]\n [ 67.134   2.354 -28.454]\n [ 70.134   1.354 -26.454]\n [ 13.134  70.354 -15.454]\n [ 14.134  70.354 -11.454]\n [ 15.134  70.354  -8.454]\n [ 16.134  70.354  -5.454]\n [ 18.134  70.354  -2.454]\n [ 19.134  70.354   1.546]\n [ 20.134  69.354   4.546]\n [ 22.134  69.354   8.546]\n [ 23.134  69.354  11.546]\n [ 24.134  69.354  14.546]\n [ 25.134  69.354  17.546]\n [ 26.134  69.354  20.546]\n [ 27.134  69.354  23.546]\n [ 28.134  68.354  27.546]\n [ 29.134  68.354  30.546]\n [ 22.134  67.354 -20.454]\n [ 22.134  66.354 -17.454]\n [ 22.134  65.354 -13.454]\n [ 23.134  65.354  -9.454]\n [ 24.134  65.354  -6.454]\n [ 25.134  65.354  -2.454]\n [ 25.134  64.354   0.546]\n [ 26.134  64.354   4.546]\n [ 26.134  64.354   7.546]\n [ 27.134  64.354  11.546]\n [ 27.134  63.354  14.546]\n [ 28.134  63.354  18.546]\n [ 28.134  63.354  21.546]\n [ 29.134  63.354  24.546]\n [ 29.134  62.354  28.546]\n [  6.134  75.354 -15.454]\n [  6.134  75.354 -12.454]\n [  5.134  75.354  -8.454]\n [  4.134  75.354  -4.454]\n [  2.134  74.354   1.546]\n [  1.134  74.354   4.546]\n [  1.134  74.354   7.546]\n [  0.134  73.354  11.546]\n [ -0.866  73.354  15.546]\n [ -1.866  73.354  18.546]\n [ -1.866  72.354  22.546]\n [ -2.866  72.354  24.546]\n [ -3.866  72.354  28.546]\n [ -4.866  71.354  32.546]\n [ -5.866  72.354  35.546]\n [ 16.134  56.354  -8.454]\n [ 16.134  56.354  -5.454]\n [ 17.134  56.354  -2.454]\n [ 18.134  56.354   1.546]\n [ 19.134  56.354   5.546]\n [ 19.134  56.354   9.546]\n [ 20.134  56.354  11.546]\n [ 21.134  56.354  15.546]\n [ 21.134  56.354  18.546]\n [ 22.134  56.354  22.546]\n [ 22.134  56.354  25.546]\n [ 23.134  56.354  29.546]\n [-22.066  14.354 -32.854]\n [-24.866  15.354 -32.621]\n [-30.58   17.212 -32.883]\n [-36.466  18.554 -32.454]\n [-42.199  20.188 -32.621]\n [-47.699  22.354 -32.454]\n [-53.366  23.854 -31.954]\n [-59.366  25.354 -31.954]\n [-65.097  26.97  -31.762]]",
+      "mesh_vertices": "[[  4.03865  -44.300873  34.284668]\n [ 20.06074  -39.960304  69.51607 ]\n [ 54.16899   -5.98755   45.022255]\n ...\n [ 64.33469  -37.100513  -9.878474]\n [ 64.997314 -36.9857    -8.498877]\n [ 63.99843  -38.390736  -9.180596]]",
+      "electrode_center": [
+        23.07619417475729,
+        41.46158252427186,
+        -9.563621359223301
+      ],
+      "mesh_center": [
+        30.438003540039062,
+        -19.225317001342773,
+        18.936067581176758
+      ],
+      "center_distance": 67.44870851886162,
+      "alignment_status": "aligned"
+    },
+    "quality_validation": {
+      "issues": [
+        "Bad channels found: 3"
+      ],
+      "preprocessing_requirements": [
+        "Exclude bad channels during preprocessing"
+      ],
+      "overall_quality": "needs_attention"
+    }
+  }
+}
