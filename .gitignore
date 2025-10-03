@@ -232,6 +232,7 @@ data/temp/
 
 # Large data directories
 ds003688-master/
+ds003688-fresh/
 Macaque_Human_Homologs_M9_4mg8Z/
 data/raw/
 data/interim/
